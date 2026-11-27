@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>FreelanceSolutions, Impulsa tu Startup</title>
+  <link rel="stylesheet" href="pitch.css">
+</head>
+<body>
+  <main class="escena" id="escena">
+
+    <section class="persona" id="p-marta">
+      <img class="cara-fondo" src="caras/marta.jpg" alt="">
+      <img class="cara" src="caras/marta.jpg" alt="">
+      <div class="quien"><p class="quien-nombre">Marta</p><p class="quien-rol">Se ha quedado sin luz.</p></div>
+      <img class="persona-marco" src="marco/iphone17.png" alt="">
+      <div class="movil">
+        <header class="wa-cabecera">
+          <div class="wa-estado"><span>23:02</span><span class="wa-bateria"></span></div>
+          <div class="wa-grupo">
+            <span class="wa-flecha">←</span>
+            <span class="wa-avatar"></span>
+            <div>
+              <p class="wa-nombre">Vecinos del barrio</p>
+              <p class="wa-miembros">Ana, Pedro, Rosa y 212 más</p>
+            </div>
+          </div>
+        </header>
+        <div class="chat">
+          <div class="lista" id="lista">
+            <p class="fecha">HOY</p>
+            <article class="msj in"><b class="c1">Rosa</b>¿Alguien sabe si mañana pasan a recoger muebles?<time>20:14</time></article>
+            <article class="msj in" id="m0"><b class="c2">Pedro</b>Sí, a partir de las 9<time>20:20</time></article>
+            <article class="msj out" id="m1">Buenas, ¿alguien conoce un electricista que pueda venir? Se nos ha ido la luz en media casa<time>23:02 <i>✓✓</i></time></article>
+          </div>
+        </div>
+        <div class="pantalla-off" id="off"></div>
+      </div>
+    </section>
+
+    <section class="persona" id="p-luis">
+      <img class="cara-fondo" src="caras/luis.jpg" alt="">
+      <img class="cara" src="caras/luis.jpg" alt="">
+      <div class="quien"><p class="quien-nombre">Luis</p><p class="quien-rol">Electricista. Sin tiempo.</p></div>
+      <img class="persona-marco" src="marco/iphone17.png" alt="">
+      <div class="movil blanco">
+        <header class="wa-cabecera">
+          <div class="wa-estado"><span>23:14</span><span class="wa-bateria"></span></div>
+          <p class="wa-marca">WhatsApp</p>
+        </header>
+        <ul class="chats">
+          <li><span class="av foto-marta"></span><div><b>Marta</b><p class="perdida">↙ Llamada de voz perdida</p></div><aside><time class="nuevo">23:12</time><em>3</em></aside></li>
+          <li class="papeleo"><span class="av">R</span><div><b>Reformas Ortega</b><p>¿Me mandas el presupuesto?</p></div><aside><time class="nuevo">22:58</time><em>2</em></aside></li>
+          <li class="papeleo"><span class="av">C</span><div><b>Comunidad Sol 12</b><p>Falta el contrato firmado</p></div><aside><time class="nuevo">21:30</time><em>4</em></aside></li>
+          <li class="papeleo"><span class="av">A</span><div><b>Ana, la de la cocina</b><p>¿Y la factura de octubre?</p></div><aside><time class="nuevo">22:41</time><em>1</em></aside></li>
+          <li><span class="av">D</span><div><b>Don Manuel</b><p>Esta semana no te puedo pagar</p></div><aside><time class="nuevo">20:17</time><em>1</em></aside></li>
+          <li><span class="av">B</span><div><b>Bar La Esquina</b><p>¿Cuándo nos pasas el precio?</p></div><aside><time class="nuevo">20:47</time><em>2</em></aside></li>
+          <li><span class="av">J</span><div><b>Javier, presupuesto baño</b><p>¿Has podido mirarlo?</p></div><aside><time class="nuevo">19:02</time><em>3</em></aside></li>
+          <li><span class="av">P</span><div><b>Paula, gestoría</b><p>Me faltan las facturas del trimestre</p></div><aside><time class="nuevo">18:36</time><em>5</em></aside></li>
+        </ul>
+        <div class="abierto" id="l-chat">
+          <header class="wa-cabecera">
+            <div class="wa-estado"><span>23:14</span><span class="wa-bateria"></span></div>
+            <div class="wa-grupo">
+              <span class="wa-flecha">←</span>
+              <span class="wa-avatar"></span>
+              <div>
+                <p class="wa-nombre">Don Manuel</p>
+                <p class="wa-miembros">en línea</p>
+              </div>
+            </div>
+          </header>
+          <div class="chat">
+            <div class="lista abajo">
+              <p class="fecha">HOY</p>
+              <article class="msj in">Esta semana no te puedo pagar<time>20:17</time></article>
+              <article class="msj out">Ya van tres semanas, Manuel<time>22:51 <i>✓✓</i></time></article>
+              <article class="msj out">Te recuerdo que la factura de septiembre sigue pendiente de pago<time>23:14 <i>✓✓</i></time></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="persona" id="p-alberto">
+      <img class="cara-fondo" src="caras/alberto.jpg" alt="">
+      <img class="cara" src="caras/alberto.jpg" alt="">
+      <div class="quien"><p class="quien-nombre">Alberto</p><p class="quien-rol">Electricista. Acaba de empezar.</p></div>
+      <img class="persona-marco" src="marco/iphone17.png" alt="">
+      <div class="movil blanco">
+        <header class="wa-cabecera">
+          <div class="wa-estado"><span>23:14</span><span class="wa-bateria"></span></div>
+          <p class="wa-marca">WhatsApp</p>
+        </header>
+        <p class="sin-chats">Todavía no tienes chats</p>
+      </div>
+    </section>
+
+    <p class="lema golpe" id="l-luis">Luis no tiene<br>tiempo.</p>
+    <p class="lema golpe" id="l-marta">Marta sigue<br>a oscuras.</p>
+    <p class="lema golpe" id="l-alberto">Alberto no tiene<br>clientes.</p>
+
+    <div class="sombra" id="sombra"></div>
+
+    <div class="mes golpe" id="mes">
+      <p class="fuente">Según la Federación de Autónomos</p>
+      <p class="frase">Un autónomo trabaja<br>más de un mes al año</p>
+    </div>
+    <p class="gratis golpe" id="gratis">gratis.</p>
+    <div class="dinero golpe" id="dinero">
+      <p class="cifra">3.400 €</p>
+      <p class="pie">cada uno.</p>
+    </div>
+    <div class="dinero golpe" id="millones">
+      <p class="cifra">× 3 millones</p>
+      <p class="pie">de autónomos en España.</p>
+    </div>
+    <div class="dinero golpe" id="total">
+      <p class="fuente">Según la Federación de Autónomos, más de</p>
+      <p class="cifra larga">11.000.000.000 €</p>
+      <p class="pie">al año, perdidos en papeleo.</p>
+    </div>
+
+    <div class="panel" id="panel"></div>
+    <div class="capturas" id="capturas"></div>
+
+    <section class="solucion" id="solucion">
+      <div class="escaparate" id="escaparate"><iframe id="v-escaparate" src="escaparate/index.html" tabindex="-1" title=""></iframe></div>
+    </section>
+
+    <section class="clip clip--movil" id="clip-marta">
+      <img class="clip-cara-fondo" src="caras/marta.jpg" alt="">
+      <img class="clip-cara" src="caras/marta.jpg" alt="">
+      <div class="iphone">
+        <div class="iphone-pantalla">
+          <div class="iphone-estado"><span class="iphone-hora">23:04</span><span class="iphone-iconos"><i class="iphone-señal"></i><i class="iphone-bateria"></i></span></div>
+          <video src="videos/busqueda_marta.mp4" data-velocidad=".85" muted playsinline preload="auto"></video>
+          <div class="iphone-inicio"><span></span></div>
+        </div>
+        <img class="iphone-marco" src="marco/iphone17.png" alt="">
+      </div>
+    </section>
+
+    <section class="clip" id="clip-web">
+      <video id="v-web" src="videos/web_alberto.mp4" muted playsinline preload="auto"></video>
+    </section>
+
+
+
+
+    <section class="valor" id="valor">
+      <div class="valor-marco" id="valor-marco"><iframe id="v-valor" src="valor/index.html" tabindex="-1" title=""></iframe></div>
+    </section>
+
+    <section class="tam" id="tam">
+      <p class="seccion tam-seccion">MERCADO</p>
+      <div class="circulos">
+        <div class="circulo circulo--europa" id="c-europa">
+          <div class="circulo-texto">
+            <p class="circulo-donde">TAM · Unión Europea</p>
+            <p class="circulo-cifra">9.000 M€</p>
+            <p class="circulo-pie">26 M de autónomos</p>
+          </div>
+        </div>
+        <div class="circulo circulo--espana" id="c-espana">
+          <div class="circulo-texto">
+            <p class="circulo-donde">SAM · España</p>
+            <p class="circulo-cifra">1.200 M€</p>
+            <p class="circulo-pie">3,4 M de autónomos</p>
+          </div>
+        </div>
+      </div>
+      <p class="tam-calculo">Cada autónomo, 360 € al año</p>
+    </section>
+
+    <section class="precio" id="precio">
+      <div class="planes" id="planes"><iframe id="tarjeta" src="tarjeta/planes.html" tabindex="-1" title=""></iframe></div>
+    </section>
+
+    <section class="rivales" id="rivales">
+      <div class="tabla">
+        <div class="fila cabeza">
+          <span></span>
+          <span>Clientes cerca</span>
+          <span>Tu propia web</span>
+          <span>Facturas VeriFactu</span>
+          <span>Cobro protegido</span>
+          <span>No pagas por cliente</span>
+        </div>
+        <div class="fila rival"><img src="logos/fiverr.svg" alt="Fiverr"><i class="no"></i><i class="no"></i><i class="no"></i><i class="si"></i><i class="no"></i></div>
+        <div class="fila rival"><img src="logos/upwork.svg" alt="Upwork"><i class="no"></i><i class="no"></i><i class="no"></i><i class="si"></i><i class="no"></i></div>
+        <div class="fila rival"><img src="logos/habitissimo.svg" alt="Habitissimo"><i class="si"></i><i class="no"></i><i class="no"></i><i class="no"></i><i class="no"></i></div>
+        <div class="fila rival"><img src="logos/holded.svg" alt="Holded"><i class="no"></i><i class="no"></i><i class="si"></i><i class="no"></i><i class="si"></i></div>
+        <div class="fila rival"><img src="logos/wix.svg" alt="Wix"><i class="no"></i><i class="si"></i><i class="no"></i><i class="no"></i><i class="si"></i></div>
+        <div class="fila nuestra" id="nuestra"><p class="nuestra-marca"><img src="marca/logo_fs_icono.svg" alt="">FreelanceSolutions</p><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i><i class="si"></i></div>
+      </div>
+    </section>
+
+    <section class="ruta" id="ruta">
+      <p class="seccion">HOJA DE RUTA</p>
+      <div class="ruta-grafica">
+        <svg class="ruta-svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="ruta-degradado" x1="0" x2="1" y1="0" y2="0">
+              <stop offset="0" stop-color="#6e6e73"/>
+              <stop offset="1" stop-color="#34c759"/>
+            </linearGradient>
+            <linearGradient id="ruta-relleno" x1="0" x2="0" y1="0" y2="1">
+              <stop offset="0" stop-color="#34c759" stop-opacity=".22"/>
+              <stop offset="1" stop-color="#34c759" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <path id="ruta-area" d="" fill="url(#ruta-relleno)"/>
+          <path id="ruta-curva" d="" fill="none" stroke="url(#ruta-degradado)" stroke-width="5" stroke-linecap="round"/>
+        </svg>
+        <div class="ruta-hito" style="--x: 9%; --yn: .1">
+          <span class="ruta-punto"></span>
+          <div class="ruta-ficha">
+            <p class="ruta-cuando">Dic 2026 – mar 2027</p>
+            <p class="ruta-cifra" data-hasta="100">100</p>
+            <p class="ruta-que">profesionales<br>en Lanzarote</p>
+            <p class="ruta-euros">Validado en poco tiempo</p>
+            <p class="ruta-beneficio">17 ya quieren entrar</p>
+          </div>
+        </div>
+        <div class="ruta-hito" style="--x: 40%; --yn: .4">
+          <span class="ruta-punto"></span>
+          <div class="ruta-ficha">
+            <p class="ruta-cuando">Final de 2027</p>
+            <p class="ruta-cifra" data-hasta="500">500</p>
+            <p class="ruta-que">profesionales de pago<br>en Canarias</p>
+            <p class="ruta-euros">180.000 € al año</p>
+            <p class="ruta-beneficio">164.000 € de beneficio</p>
+          </div>
+        </div>
+        <div class="ruta-ronda" id="ruta-ronda">
+          <span class="ruta-ronda-punto"></span>
+          <p class="ruta-ronda-texto">Ronda de inversión</p>
+        </div>
+        <div class="ruta-hito ruta-hito--fin" style="--x: 91%; --yn: .95">
+          <span class="ruta-punto"></span>
+          <div class="ruta-ficha">
+            <p class="ruta-cuando">2028</p>
+            <p class="ruta-cifra" data-hasta="3000">3.000</p>
+            <p class="ruta-que">profesionales<br>en toda España</p>
+            <p class="ruta-euros">Más de 1 M€ al año</p>
+            <p class="ruta-beneficio">90% de margen</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="equipo" id="equipo">
+      <p class="seccion eq-seccion">EQUIPO</p>
+      <div class="eq-simple">
+        <img class="eq-foto" src="equipo/johannes.jpg" alt="">
+        <p class="nombre">Johannes Robayna</p>
+        <p class="cargo">Ingeniero de software. Más de 3 años creando producto.</p>
+      </div>
+      <div class="eq-cols">
+        <div class="eq-col">
+          <img class="eq-col-logo" src="equipo/amenitiz.svg" alt="Amenitiz">
+          <p class="eq-cosa"><b>2 M€</b> en pagos</p>
+          <p class="eq-cosa">Integraciones</p>
+          <div class="eq-otas-logos">
+            <img class="ota ota--booking" src="equipo/booking.svg" alt="Booking.com">
+            <img class="ota" src="equipo/airbnb.svg" alt="Airbnb">
+            <img class="ota" src="equipo/expedia.svg" alt="Expedia">
+            <img class="ota" src="equipo/google.svg" alt="Google">
+          </div>
+        </div>
+        <div class="eq-col">
+          <img class="eq-col-logo eq-col-logo--agrikola" src="equipo/agrikola.png" alt="Agrikola.AI">
+          <p class="eq-cosa">Infraestructura</p>
+        </div>
+        <div class="eq-col">
+          <span class="eq-col-marcas"><img class="eq-col-logo eq-col-logo--edelvives" src="equipo/edelvives_color.svg" alt="Edelvives"><img class="eq-col-logo" src="equipo/globaleduca_oscuro.png" alt="GlobalEduca"></span>
+          <p class="eq-cosa">Plataforma y apps</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="fin" id="fin-luz">
+      <img class="fin-fondo" src="caras/marta.jpg" alt="">
+      <img class="fin-cara" src="caras/marta.jpg" alt="">
+      <p class="fin-frase">Marta ya<br>tiene luz.</p>
+    </section>
+
+    <section class="fin fin--gracias" id="fin-gracias">
+      <div class="fin-marca"><img src="marca/logo_fs_icono.svg" alt=""><p>FreelanceSolutions</p></div>
+      <p class="fin-gracias">Gracias.</p>
+      <p class="fin-firma">Johannes Robayna · freelancesolutions.es</p>
+    </section>
+
+    <section class="equipo anexo" id="anexo-equipo">
+      <p class="seccion eq-seccion">ANEXO · EQUIPO</p>
+      <div class="orbita">
+        <div class="orbita-anillo"></div>
+        <img class="yo" src="equipo/johannes.jpg" alt="">
+        <div class="orbe orbe--ai">
+          <i class="eq-chapa"><img class="eq-logo" src="equipo/amenitiz.svg" alt="Amenitiz"></i>
+          <div class="orbe-texto"><p class="eq-tema">PAGOS</p><p class="eq-hice"><b>2 M€</b> recuperados en 34.000 reservas.</p><p class="eq-dato">Startup con 70 M€ levantados</p></div>
+        </div>
+        <div class="orbe orbe--ad">
+          <i class="eq-chapa"><img class="eq-logo eq-logo--agrikola-img" src="equipo/agrikola.png" alt="Agrikola.AI"></i>
+          <div class="orbe-texto"><p class="eq-tema">INFRAESTRUCTURA</p><p class="eq-hice">Nube y seguridad de una flota de robots agrícolas.</p><p class="eq-dato">Startup con Norrsken VC</p></div>
+        </div>
+        <div class="orbe orbe--bi">
+          <i class="eq-chapa"><span class="eq-marcas"><img class="eq-logo eq-logo--edelvives" src="equipo/edelvives_color.svg" alt="Edelvives"><img class="eq-logo" src="equipo/globaleduca_oscuro.png" alt="GlobalEduca"></span></i>
+          <div class="orbe-texto"><p class="eq-tema">ESCALA</p><p class="eq-hice">Plataforma y apps iOS y Android para colegios.</p><p class="eq-dato">En toda España</p></div>
+        </div>
+        <div class="orbe orbe--bd">
+          <i class="eq-chapa"><span class="eq-otas-logos eq-otas-logos--anexo"><img class="ota ota--booking" src="equipo/booking.svg" alt="Booking.com"><img class="ota" src="equipo/airbnb.svg" alt="Airbnb"><img class="ota" src="equipo/expedia.svg" alt="Expedia"><img class="ota" src="equipo/google.svg" alt="Google"></span></i>
+          <div class="orbe-texto"><p class="eq-tema">INTEGRACIONES</p><p class="eq-hice">Sincronización de reservas a escala.</p><p class="eq-dato">En Amenitiz</p></div>
+        </div>
+      </div>
+      <div class="eq-quien">
+        <p class="nombre">Johannes Robayna</p>
+        <p class="cargo">Ingeniero de software. Más de 3 años creando producto.</p>
+      </div>
+    </section>
+  </main>
+  <div class="apagon" id="apagon"></div>
+
+  <script src="vendor/gsap.min.js"></script>
+  <script src="capturas.js"></script>
+  <script src="pitch.js"></script>
+</body>
+</html>

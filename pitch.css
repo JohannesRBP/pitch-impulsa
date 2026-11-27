@@ -1,0 +1,1413 @@
+@font-face { font-family: "Switzer"; font-weight: 400; src: url("fonts/switzer-400.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 500; src: url("fonts/switzer-500.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 600; src: url("fonts/switzer-600.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 400; src: url("fonts/roboto-400.woff2") format("woff2"); }
+@font-face { font-family: "Roboto"; font-weight: 500; src: url("fonts/roboto-500.woff2") format("woff2"); }
+
+:root {
+  --negro: #0b0b0d;
+  --tiza: #f5f5f7;
+  --papel: #f1efe9;
+  --movil-top: 8rem;
+  --cabecera: 11.4rem;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+ul { list-style: none; }
+
+html {
+  font-size: min(1vw, 1.7778vh);
+  background: var(--negro);
+}
+
+body {
+  background: var(--negro);
+  overflow: hidden;
+  cursor: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+.escena {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  overflow: hidden;
+  color: var(--tiza);
+  font-family: "Switzer", sans-serif;
+}
+
+.golpe {
+  visibility: hidden;
+  transform-origin: 0 50%;
+}
+
+.persona {
+  position: absolute;
+  left: calc(50% - 8rem);
+  top: var(--movil-top);
+  width: 44rem;
+  height: calc(100dvh + 50rem);
+  transform-origin: 50% 0;
+  visibility: hidden;
+}
+
+.cara-fondo {
+  position: absolute;
+  left: calc(8rem - 50vw);
+  top: calc(-1 * var(--movil-top));
+  width: 100vw;
+  height: 100dvh;
+  object-fit: cover;
+  filter: blur(3.4rem) brightness(.5) saturate(.9);
+  transform: scale(1.15);
+}
+
+.cara {
+  position: absolute;
+  left: calc(8rem - 50vw);
+  top: calc(-1 * var(--movil-top));
+  width: calc(50vw - 1rem);
+  height: 100dvh;
+  object-fit: cover;
+  filter: saturate(.9);
+  -webkit-mask-image: linear-gradient(90deg, #000 58%, transparent 98%);
+  mask-image: linear-gradient(90deg, #000 58%, transparent 98%);
+}
+
+#p-marta .cara { object-position: 50% 20%; }
+#p-luis .cara { object-position: 50% 12%; }
+#p-alberto .cara { object-position: 50% 20%; }
+
+/* El nombre va sobre la foto, grande, como un rótulo de película */
+.quien {
+  position: absolute;
+  left: calc(8rem - 50vw + 7rem);
+  top: calc(100dvh - var(--movil-top) - 21rem);
+  z-index: 3;
+  text-align: left;
+  text-shadow: 0 .4rem 3rem rgb(0 0 0 / .55);
+}
+
+.quien-nombre {
+  font-size: 11rem;
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: -.055em;
+  color: #fff;
+}
+
+.quien-rol {
+  margin-top: 1.4rem;
+  font-size: 2.6rem;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: rgb(255 255 255 / .78);
+}
+
+.movil {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 1;
+  width: 44rem;
+  height: calc(44rem * 2622 / 1206);
+  background: #efeae2;
+  border-radius: 6.93rem 6.93rem 0 0;
+  overflow: hidden;
+  font-family: "Roboto", sans-serif;
+}
+
+/* Marco oficial del iPhone 17 (Apple Design Resources). Su pantalla mide
+   1206 px de ancho y empieza en (72,69): a 44rem de pantalla, el marco mide
+   44 * 1350 / 1206 y se corre hacia arriba y a la izquierda lo que mide el bisel.
+   Pantalla y marco se escalan juntos (--encoge) para que en el trío no se peguen */
+.movil,
+.persona-marco { --encoge: .86; }
+
+.movil {
+  transform: scale(var(--encoge));
+  transform-origin: 22rem 0;
+}
+
+.persona-marco {
+  position: absolute;
+  left: calc(-72 / 1206 * 44rem);
+  top: calc(-69 / 1206 * 44rem);
+  z-index: 2;
+  width: calc(1350 / 1206 * 44rem);
+  max-width: none;
+  pointer-events: none;
+  filter: drop-shadow(0 2rem 5rem rgb(0 0 0 / .55));
+  transform: scale(var(--encoge));
+  transform-origin: calc(22rem + 72 / 1206 * 44rem) calc(69 / 1206 * 44rem);
+}
+
+.movil.blanco { background: #fff; }
+
+.wa-cabecera {
+  position: relative;
+  height: var(--cabecera);
+  padding: .9rem 1.6rem 0;
+  background: #008069;
+  color: #fff;
+}
+
+.wa-estado {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 2.4rem 4.6rem 0 5.4rem;
+  font-size: 1.35rem;
+  font-weight: 500;
+}
+
+.wa-bateria {
+  width: 2.4rem;
+  height: 1.1rem;
+  border-radius: .25rem;
+  background: linear-gradient(90deg, #fff 70%, rgb(255 255 255 / .35) 70%);
+}
+
+.wa-marca {
+  margin-top: 1.3rem;
+  padding-left: .6rem;
+  font-size: 2.7rem;
+  font-weight: 500;
+}
+
+.wa-grupo {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-top: .75rem;
+}
+
+.wa-flecha { font-size: 2.3rem; line-height: 1; }
+
+.wa-avatar {
+  flex: none;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 36%, #fff 0 22%, transparent 23%), radial-gradient(ellipse 50% 42% at 50% 92%, #fff 0 98%, transparent 100%), #cfd8dc;
+}
+
+.wa-nombre { font-size: 2.15rem; font-weight: 500; line-height: 1.15; }
+.wa-miembros { font-size: 1.45rem; line-height: 1.2; opacity: .85; }
+
+.chat {
+  position: relative;
+  height: calc(100dvh - var(--movil-top) - .7rem - var(--cabecera));
+  overflow: hidden;
+}
+
+.lista {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  gap: .6rem;
+  padding: .8rem 1.5rem;
+}
+
+.lista.abajo { top: auto; bottom: .5rem; }
+
+.fecha {
+  align-self: center;
+  padding: .35rem 1rem;
+  background: #fff;
+  border-radius: .7rem;
+  color: #54656f;
+  font-size: 1.4rem;
+  font-weight: 500;
+}
+
+.msj {
+  position: relative;
+  max-width: 86%;
+  padding: .55rem .95rem .5rem;
+  border-radius: .9rem;
+  color: #111b21;
+  font-size: 2.1rem;
+  line-height: 1.3;
+  box-shadow: 0 .08rem .12rem rgb(11 20 26 / .18);
+}
+
+.msj.in { align-self: flex-start; background: #fff; border-top-left-radius: 0; }
+.msj.out { align-self: flex-end; background: #d9fdd3; border-top-right-radius: 0; }
+
+.msj::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: .8rem;
+  height: .9rem;
+  background: inherit;
+}
+
+.msj.in::before { left: -.75rem; clip-path: polygon(0 0, 100% 0, 100% 100%); }
+.msj.out::before { right: -.75rem; clip-path: polygon(0 0, 100% 0, 0 100%); }
+
+.msj b {
+  display: block;
+  font-size: 1.75rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.c1 { color: #1f7aec; }
+.c2 { color: #c4531d; }
+
+.msj time {
+  float: right;
+  margin: .75rem 0 -.1rem 1rem;
+  color: #667781;
+  font-size: 1.3rem;
+  line-height: 1;
+}
+
+.msj i { color: #8696a0; font-style: normal; letter-spacing: -.25em; margin-right: .2em; }
+
+.chats li {
+  display: grid;
+  grid-template-columns: 5.6rem 1fr auto;
+  align-items: center;
+  gap: 1.3rem;
+  padding: 1.05rem 1.8rem;
+  color: #111b21;
+}
+
+.av {
+  width: 5.6rem;
+  height: 5.6rem;
+  border-radius: 50%;
+  background: #dfe5e7;
+  color: #667781;
+  display: grid;
+  place-items: center;
+  font-size: 2.3rem;
+  font-weight: 500;
+}
+
+.av.foto-marta { background: url("caras/marta.jpg") 58% 16% / 330% auto; }
+
+.chats div { min-width: 0; }
+
+.chats b {
+  display: block;
+  font-size: 2.1rem;
+  font-weight: 500;
+  line-height: 1.25;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chats p {
+  font-size: 1.85rem;
+  line-height: 1.25;
+  color: #54656f;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chats p.perdida { color: #ea0038; }
+
+.chats aside {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .4rem;
+}
+
+.chats .nuevo { font-size: 1.4rem; color: #1fa855; font-weight: 500; }
+
+.chats em {
+  min-width: 2.4rem;
+  height: 2.4rem;
+  padding: 0 .6rem;
+  border-radius: 1.2rem;
+  background: #25d366;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font-size: 1.4rem;
+  font-style: normal;
+  font-weight: 500;
+}
+
+.abierto {
+  position: absolute;
+  inset: 0;
+  background: #efeae2;
+}
+
+.sin-chats {
+  padding-top: 14rem;
+  text-align: center;
+  color: #8696a0;
+  font-size: 2.1rem;
+}
+
+.pantalla-off {
+  position: absolute;
+  inset: 0;
+  background: #050506;
+  opacity: 0;
+}
+
+.lema {
+  position: absolute;
+  top: 7.4rem;
+  width: 36rem;
+  text-align: center;
+  font-size: 4.6rem;
+  font-weight: 600;
+  line-height: 1.02;
+  letter-spacing: -.045em;
+  transform-origin: 50% 50%;
+}
+
+#l-luis { left: calc(19% - 18rem); }
+#l-marta { left: calc(50% - 18rem); }
+#l-alberto { left: calc(81% - 18rem); }
+
+.sombra {
+  position: absolute;
+  inset: 0;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.mes {
+  position: absolute;
+  left: 6rem;
+  top: 4.4rem;
+}
+
+.fuente {
+  font-size: 2.4rem;
+  font-weight: 500;
+  letter-spacing: -.01em;
+  margin-bottom: 1.2rem;
+}
+
+.frase {
+  font-size: 7rem;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+}
+
+.gratis {
+  position: absolute;
+  left: 5.2rem;
+  bottom: 4rem;
+  font-size: 22rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+  transform-origin: 0 100%;
+}
+
+.dinero {
+  position: absolute;
+  left: 5.2rem;
+  top: 50%;
+  margin-top: -14rem;
+}
+
+.cifra {
+  font-size: 22rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+  white-space: nowrap;
+}
+
+.cifra.larga {
+  font-size: 12.4rem;
+  letter-spacing: -.045em;
+}
+
+#millones .cifra { font-size: 16rem; }
+
+.pie {
+  margin: 1.6rem 0 0 .8rem;
+  font-size: 6rem;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -.03em;
+}
+
+.panel {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  transform: scaleY(0);
+  transform-origin: 50% 100%;
+}
+
+.capturas {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.captura {
+  position: absolute;
+  top: -200vh;
+  height: auto;
+  border-radius: .7rem;
+  box-shadow: 0 .7rem 2.2rem rgb(0 0 0 / .3);
+}
+
+.apagon {
+  position: fixed;
+  inset: 0;
+  background: var(--negro);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.apagon.activo { opacity: 1; }
+
+.solucion,
+.clip {
+  position: absolute;
+  inset: 0;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+#solucion { background: #f5f5f7; }
+
+.escaparate {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1680px;
+  height: 945px;
+  transform-origin: 0 0;
+}
+
+.escaparate iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 2.6rem;
+  font-size: 9rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.045em;
+}
+
+.oferta {
+  margin-top: 3rem;
+  font-size: 6rem;
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -.03em;
+  color: rgb(245 245 247 / .62);
+}
+
+.clip video {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+#v-web { object-fit: cover; object-position: 50% 0; }
+
+.marca-logo {
+  height: 11rem;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+/* Marta busca en su móvil: misma composición que al principio, cara a la
+   izquierda y el teléfono en su columna, ahora entero para que se vea abajo */
+.clip--movil { overflow: hidden; }
+
+.clip-cara-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3.4rem) brightness(.5) saturate(.9);
+  transform: scale(1.15);
+}
+
+.clip-cara {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(50vw - 1rem);
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  filter: saturate(.9);
+  -webkit-mask-image: linear-gradient(90deg, #000 58%, transparent 98%);
+  mask-image: linear-gradient(90deg, #000 58%, transparent 98%);
+}
+
+/* Marco oficial del iPhone 17 (Apple Design Resources, 1350x2760) encima del
+   vídeo. Pantalla: (72,69) a (1277,2690), 1206x2622. Arriba la barra de estado
+   (186 px), la web grabada a 402x782 a todo lo ancho (1206x2346) y abajo los
+   89 px de la barrita de inicio. */
+.iphone {
+  position: absolute;
+  left: calc(50% + 14rem);
+  top: 50%;
+  height: 54rem;
+  aspect-ratio: 1350 / 2760;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 2.5rem 5rem rgb(0 0 0 / .55));
+}
+
+.iphone-pantalla {
+  position: absolute;
+  left: calc(72 / 1350 * 100%);
+  top: calc(69 / 2760 * 100%);
+  width: calc(1206 / 1350 * 100%);
+  height: calc(2622 / 2760 * 100%);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #fff;
+  border-radius: 15.75% / 7.25%;
+}
+
+.iphone-estado {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 0 0 calc(186 / 2622 * 100%);
+  padding: 0 10.5% 0 13.5%;
+  background: #fff;
+  font-family: -apple-system, "SF Pro Text", "Switzer", sans-serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  letter-spacing: -.01em;
+  color: #000;
+}
+
+.iphone-iconos { display: flex; align-items: center; gap: .45rem; }
+
+.iphone-señal {
+  width: 1.15rem;
+  height: .75rem;
+  background: linear-gradient(90deg, #000 0 18%, transparent 18% 27%, #000 27% 45%, transparent 45% 54%, #000 54% 72%, transparent 72% 81%, #000 81%);
+  -webkit-mask: linear-gradient(to top left, #000 50%, transparent 50%);
+  mask: linear-gradient(to top left, #000 50%, transparent 50%);
+}
+
+.iphone-bateria {
+  position: relative;
+  width: 1.6rem;
+  height: .78rem;
+  border: .09rem solid rgb(0 0 0 / .4);
+  border-radius: .26rem;
+  padding: .09rem;
+  background: #000;
+  background-clip: content-box;
+}
+
+.iphone-bateria::after {
+  content: "";
+  position: absolute;
+  right: -.22rem;
+  top: 50%;
+  width: .12rem;
+  height: .3rem;
+  border-radius: 0 .1rem .1rem 0;
+  background: rgb(0 0 0 / .4);
+  transform: translateY(-50%);
+}
+
+.clip--movil video {
+  display: block;
+  flex: 0 0 calc(2346 / 2622 * 100%);
+  width: 100%;
+  min-height: 0;
+  object-fit: fill;
+  background: #fff;
+}
+
+.iphone-inicio {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  background: #fff;
+}
+
+.iphone-inicio span {
+  width: 33%;
+  height: .32rem;
+  border-radius: .2rem;
+  background: #000;
+}
+
+.iphone-marco {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.clip--cadena video {
+  position: absolute;
+  inset: 0;
+}
+
+.clip--cadena video + video {
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+
+.clip--cadena video.entra { opacity: 1; }
+
+.rivales {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.tabla { width: 94rem; }
+
+.fila {
+  display: grid;
+  grid-template-columns: 31rem repeat(5, 1fr);
+  align-items: center;
+  justify-items: center;
+  height: 7.6rem;
+  border-bottom: 1px solid rgb(245 245 247 / .1);
+}
+
+.fila > :first-child { justify-self: start; }
+
+.cabeza {
+  height: 6rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+  line-height: 1.15;
+  text-align: center;
+  color: rgb(245 245 247 / .55);
+}
+
+.rival img {
+  height: 3rem;
+  width: auto;
+  max-width: 17rem;
+  object-fit: contain;
+  filter: brightness(0) invert(1);
+  opacity: .8;
+}
+
+.fila i {
+  width: 2.8rem;
+  height: 2.8rem;
+  background: currentColor;
+  -webkit-mask: var(--icono) center / contain no-repeat;
+  mask: var(--icono) center / contain no-repeat;
+}
+
+.si {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 12.5l5 5 10-11'/%3E%3C/svg%3E");
+  color: #30d158;
+}
+
+.no {
+  --icono: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+  color: rgb(255 69 58 / .75);
+}
+
+.nuestra {
+  height: 9rem;
+  border-bottom: 0;
+}
+
+.nuestra-marca {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  font-size: 2.7rem;
+  font-weight: 600;
+  letter-spacing: -.03em;
+  white-space: nowrap;
+}
+
+.nuestra-marca img {
+  height: 3.6rem;
+  width: auto;
+}
+
+.nuestra i {
+  width: 3.4rem;
+  height: 3.4rem;
+}
+
+.rival img[alt="Fiverr"] { height: 3.5rem; }
+.rival img[alt="Upwork"] { height: 3.4rem; }
+.rival img[alt="Habitissimo"] { height: 2.3rem; }
+.rival img[alt="Holded"] { height: 3.4rem; }
+.rival img[alt="Wix"] { height: 3.6rem; }
+
+.precio {
+  position: absolute;
+  inset: 0;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.planes {
+  position: absolute;
+  left: 2rem;
+  top: 0;
+  width: 1104px;
+  height: 852px;
+  transform-origin: 0 0;
+}
+
+.planes iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.mercado {
+  position: absolute;
+  left: 66.5rem;
+  top: 50%;
+  width: 32rem;
+  transform: translateY(-50%);
+}
+
+.mercado .fuente {
+  font-size: 2.5rem;
+  line-height: 1.2;
+  color: rgb(245 245 247 / .62);
+}
+
+.mercado-cifra {
+  margin-top: 1.6rem;
+  font-size: 12rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.045em;
+  white-space: nowrap;
+}
+
+.mercado-pie {
+  margin-top: 1rem;
+  font-size: 3.8rem;
+  line-height: 1.1;
+  font-weight: 500;
+  letter-spacing: -.03em;
+}
+
+.equipo {
+  position: absolute;
+  inset: 0;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.seccion {
+  font-size: 2rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  color: rgb(255 255 255 / .6);
+}
+
+.eq-seccion {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3.5rem;
+  text-align: center;
+}
+
+/* La órbita: foto en el centro, anillo fino y los sitios sobre el anillo,
+   cada uno con lo que hizo allí por fuera */
+.orbita {
+  --r: 14rem;
+  position: absolute;
+  left: 50%;
+  top: 25rem;
+  width: 0;
+  height: 0;
+}
+
+.orbita-anillo {
+  position: absolute;
+  left: calc(-1 * var(--r));
+  top: calc(-1 * var(--r));
+  width: calc(2 * var(--r));
+  height: calc(2 * var(--r));
+  border: .12rem solid rgb(255 255 255 / .2);
+  border-radius: 50%;
+}
+
+.yo {
+  position: absolute;
+  left: -9.5rem;
+  top: -9.5rem;
+  width: 19rem;
+  height: 19rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* Cada sitio cae en el anillo a 45 grados: r * 0,707 */
+.orbe {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+}
+
+.orbe--ai, .orbe--bi { right: calc(var(--r) * .707 - 1.6rem); flex-direction: row-reverse; text-align: right; }
+.orbe--ad, .orbe--bd { left: calc(var(--r) * .707 - 1.6rem); }
+.orbe--ai, .orbe--ad { bottom: calc(var(--r) * .707 - 2rem); }
+.orbe--bi, .orbe--bd { top: calc(var(--r) * .707 - 2rem); }
+
+/* La chapa negra corta el anillo detrás del logo */
+.eq-chapa {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  padding: 1rem 1.4rem;
+  background: var(--negro);
+}
+
+.eq-logo {
+  display: block;
+  height: 2.6rem;
+  width: auto;
+  filter: brightness(0) invert(1);
+}
+
+.eq-logo--edelvives { height: 1.4rem; }
+
+.eq-logo--agrikola {
+  height: auto;
+  font-size: 2.6rem;
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: -.03em;
+  color: #fff;
+  filter: none;
+}
+
+.orbe-texto { width: 24rem; }
+
+.eq-tema {
+  margin-bottom: .6rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  color: rgb(245 245 247 / .45);
+}
+
+.eq-hice b { font-weight: 700; color: #fff; }
+
+.eq-marcas { display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+
+.eq-otas {
+  font-size: 1.6rem !important;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.eq-hice {
+  font-size: 1.9rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: var(--tiza);
+}
+
+.eq-dato {
+  margin-top: .5rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .55);
+}
+
+.eq-quien {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 3rem;
+  text-align: center;
+}
+
+.nombre {
+  font-size: 4rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--tiza);
+}
+
+.cargo {
+  margin-top: .8rem;
+  font-size: 2rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .58);
+}
+
+/* Hoja de ruta: curva de crecimiento que se traza sola; cada hito más alto que el
+   anterior y la cifra contando hasta su valor */
+.ruta {
+  position: absolute;
+  inset: 0;
+  padding: 7rem 7rem 0;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.ruta-grafica {
+  --alto: 16.5rem;
+  position: absolute;
+  left: 7rem;
+  right: 7rem;
+  top: 10rem;
+  height: var(--alto);
+}
+
+.ruta-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ruta-hito {
+  position: absolute;
+  left: var(--x);
+  bottom: calc(var(--yn) * 100%);
+  width: 0;
+  height: 0;
+}
+
+/* Hilo fino del punto a su cifra */
+.ruta-hito::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 1.4rem;
+  height: calc(var(--yn) * var(--alto) + 1.4rem);
+  border-left: .15rem dashed rgb(245 245 247 / .22);
+}
+
+.ruta-punto {
+  position: absolute;
+  left: -1.1rem;
+  top: -1.1rem;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  background: var(--tiza);
+  box-shadow: 0 0 0 .6rem var(--negro), 0 0 0 .8rem rgb(52 199 89 / .5);
+}
+
+.ruta-ficha {
+  position: absolute;
+  left: 0;
+  top: calc(var(--yn) * var(--alto) + 3rem);
+  width: max-content;
+}
+
+.ruta-hito--fin .ruta-ficha {
+  left: auto;
+  right: 0;
+  text-align: right;
+}
+
+.ruta-hito--fin::after { left: auto; right: 0; }
+
+.ruta-cuando {
+  font-size: 2rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .58);
+}
+
+.ruta-cifra {
+  margin-top: .6rem;
+  font-size: 6.6rem;
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: -.05em;
+  color: var(--tiza);
+  font-variant-numeric: tabular-nums;
+}
+
+.ruta-que {
+  margin-top: .8rem;
+  font-size: 2.2rem;
+  font-weight: 500;
+  letter-spacing: -.02em;
+  color: var(--tiza);
+}
+
+.ruta-euros {
+  margin-top: .5rem;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .62);
+}
+
+.ruta-beneficio {
+  margin-top: .3rem;
+  font-size: 2.2rem;
+  font-weight: 500;
+  color: #34c759;
+}
+
+/* Cierre: vuelve Marta, ahora con luz; y el gracias */
+.fin {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.fin-fondo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: blur(3.4rem) brightness(.75) saturate(1.05);
+  transform: scale(1.15);
+}
+
+.fin-cara {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 55vw;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 20%;
+  -webkit-mask-image: linear-gradient(90deg, #000 60%, transparent 98%);
+  mask-image: linear-gradient(90deg, #000 60%, transparent 98%);
+}
+
+.fin-frase {
+  position: absolute;
+  left: 52%;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 11rem;
+  font-weight: 600;
+  line-height: .92;
+  letter-spacing: -.055em;
+  color: #fff;
+  text-shadow: 0 .4rem 3rem rgb(0 0 0 / .4);
+}
+
+.fin--gracias {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.fin-marca {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+  font-size: 4.2rem;
+  font-weight: 600;
+  letter-spacing: -.045em;
+  color: var(--tiza);
+}
+
+.fin-marca img { height: 5rem; filter: brightness(0) invert(1); }
+
+.fin-gracias {
+  margin-top: 4rem;
+  font-size: 14rem;
+  font-weight: 600;
+  line-height: .9;
+  letter-spacing: -.06em;
+  color: var(--tiza);
+}
+
+.fin-firma {
+  margin-top: 4rem;
+  font-size: 2.6rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .55);
+}
+
+/* Propuesta de valor: tres beneficios para el profesional */
+.valor, .tam {
+  position: absolute;
+  inset: 0;
+  background: var(--negro);
+  visibility: hidden;
+}
+
+.tam-seccion {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3.5rem;
+  text-align: center;
+}
+
+.valor { background: #f5f5f7; }
+
+.valor-marco {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 1680px;
+  height: 945px;
+  transform-origin: 0 0;
+}
+
+.valor-marco iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+/* Mercado: España dentro de Europa */
+.circulos {
+  position: absolute;
+  left: 50%;
+  top: 6.8rem;
+  width: 43rem;
+  height: 43rem;
+  transform: translateX(-50%);
+}
+
+.circulo {
+  position: absolute;
+  left: 50%;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  text-align: center;
+}
+
+.circulo--europa {
+  bottom: 0;
+  width: 43rem;
+  height: 43rem;
+  margin-left: -21.5rem;
+  align-items: flex-start;
+  padding-top: 4.2rem;
+  border: .1rem solid rgb(245 245 247 / .18);
+  background: rgb(245 245 247 / .025);
+  transform-origin: 50% 100%;
+}
+
+.circulo--espana {
+  bottom: 0;
+  width: 23.5rem;
+  height: 23.5rem;
+  margin-left: -11.75rem;
+  align-items: center;
+  background: #0071e3;
+  transform-origin: 50% 100%;
+}
+
+.circulo-donde {
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .55);
+}
+
+.circulo--espana .circulo-donde { color: rgb(255 255 255 / .75); }
+
+.circulo-cifra {
+  margin-top: 1rem;
+  font-size: 5.4rem;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -.045em;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  color: #fff;
+}
+
+.circulo--europa .circulo-cifra { font-size: 6.6rem; }
+
+.circulo-pie {
+  margin-top: 1rem;
+  font-size: 1.7rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .55);
+}
+
+.circulo--espana .circulo-pie { font-size: 1.5rem; color: rgb(255 255 255 / .75); }
+
+.tam-calculo {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2.2rem;
+  text-align: center;
+  font-size: 1.8rem;
+  font-weight: 500;
+  color: rgb(245 245 247 / .45);
+}
+
+/* Equipo resumido: foto, nombre y, por empresa, su logo a color y solo la cosa */
+.eq-simple {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 8rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.eq-foto {
+  width: 15rem;
+  height: 15rem;
+  margin-bottom: 2.2rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.eq-cols {
+  position: absolute;
+  left: 10rem;
+  right: 10rem;
+  top: 35rem;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5rem;
+  text-align: center;
+}
+
+.eq-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 2.4rem;
+  border-top: .12rem solid rgb(245 245 247 / .16);
+}
+
+.eq-col-logo {
+  display: block;
+  height: 3.2rem;
+  width: auto;
+  margin-bottom: 1.8rem;
+}
+
+.eq-col-logo--texto {
+  height: auto;
+  font-size: 3.2rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -.03em;
+  color: #fff;
+}
+
+.eq-col-marcas {
+  display: flex;
+  align-items: center;
+  gap: 2.4rem;
+}
+
+.eq-col-logo--agrikola { height: 3.6rem; border-radius: .5rem; }
+
+.eq-col-marcas .eq-col-logo { height: 2.4rem; }
+.eq-col-marcas .eq-col-logo--edelvives { height: 1.4rem; }
+
+.eq-cosa {
+  font-size: 2.4rem;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -.02em;
+  color: rgb(245 245 247 / .7);
+}
+
+.eq-cosa b { font-weight: 600; color: #fff; }
+
+.eq-otas-logos {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  margin-top: 1rem;
+}
+
+.ota { height: 2.2rem; width: auto; }
+.ota--booking { height: 1.7rem; }
+
+/* Ronda de inversión sobre la curva, entre los 500 y los 3.000 */
+.ruta-ronda {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.ruta-ronda-punto {
+  position: absolute;
+  left: -.8rem;
+  top: -.8rem;
+  width: 1.6rem;
+  height: 1.6rem;
+  border-radius: 50%;
+  background: #0071e3;
+  box-shadow: 0 0 0 .5rem var(--negro);
+}
+
+.ruta-ronda-texto {
+  position: absolute;
+  right: 1.8rem;
+  bottom: 1.4rem;
+  white-space: nowrap;
+  font-size: 1.9rem;
+  font-weight: 600;
+  letter-spacing: .02em;
+  color: #4da3ff;
+}
+
+/* El anexo lleva los logos a color, como Equipo */
+.anexo .eq-logo { filter: none; }
+.eq-logo--agrikola-img { height: 3.4rem; border-radius: .5rem; }
+.eq-otas-logos--anexo {
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-items: center;
+  gap: 1rem 1.2rem;
+  margin-top: 0;
+}
+
+.eq-otas-logos--anexo .ota { height: 1.9rem; }
+.eq-otas-logos--anexo .ota--booking { height: 1.5rem; }

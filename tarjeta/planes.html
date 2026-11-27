@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Switzer"; font-weight: 400; src: url("../fonts/switzer-400.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 500; src: url("../fonts/switzer-500.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 600; src: url("../fonts/switzer-600.woff2") format("woff2"); }
+html, body { margin: 0; background: transparent !important; overflow: hidden; }
+.precios-page, .plan-root { background: transparent !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; }
+.plan-root { padding: 40px !important; width: max-content; }
+body { font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.plan-tabla { width: 1024px !important; max-width: none !important; margin: 0 !important; box-shadow: 0 24px 60px rgb(0 0 0 / .45) !important; }
+</style>
+<link rel="stylesheet" href="web.css">
+<style>
+.plan-lista-titulo, .plan-lista { display: none !important; }
+</style>
+</head>
+<body>
+<div class="view-home-index precios-page"><main class="plan-root">
+<section class="plan-tabla" data-controller="plan-precios">
+<div class="plan-tabla-cabecera">
+<span class="plan-compara">Compara los planes</span>
+<label class="plan-interruptor">
+<button aria-checked="false" data-action="plan-precios#cambiar" data-plan-precios-target="interruptor" role="switch" type="button">
+<span></span>
+</button>
+Pago anual (2 meses gratis)
+</label>
+</div>
+<div class="plan-planes">
+<article class="plan-plan">
+<h3 class="plan-nombre">
+Plan
+<span class="">Completo</span>
+</h3>
+<div aria-live="polite" class="plan-precio">
+<span class="plan-cifras" data-anual="24,99" data-mensual="29,99" data-plan-precios-target="cifras">
+29,99
+</span>
+<span>&nbsp;€/mes.</span>
+</div>
+<p class="plan-descripcion" data-anual="299,90 € al año, en un solo pago. Dos meses gratis." data-mensual="Todo lo que necesitas para trabajar y cobrar. Sin permanencia." data-plan-precios-target="nota">Todo lo que necesitas para trabajar y cobrar. Sin permanencia.</p>
+<a class="plan-boton plan-boton--secundario" href="/usuarios/sign_up">Abrir cuenta</a>
+<h4 class="plan-lista-titulo">Todo lo que incluye:</h4>
+<ul class="plan-lista">
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Tu web con editor y estilos de diseño propios
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Ficha en Google con vista previa
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Propuestas por fases que redacta la IA
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Contratos con firma electrónica
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Cobro en efectivo, Bizum o transferencia
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Pago protegido, sin margen sobre la tarifa de Stripe
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Facturas con VeriFactu, sin límite
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Impuestos de cada trimestre a la vista
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Apareces en el buscador por cercanía
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Sin comisiones sobre lo que cobras
+</li>
+</ul>
+<p class="plan-nota">Te das de baja cuando quieras.</p>
+</article>
+<article class="plan-plan">
+<h3 class="plan-nombre">
+Plan
+<span class="plan-nombre-color">Fundador</span>
+</h3>
+<div aria-live="polite" class="plan-precio">
+<span class="plan-cifras" data-anual="16,66" data-mensual="19,99" data-plan-precios-target="cifras">
+19,99
+</span>
+<span>&nbsp;€/mes.</span>
+</div>
+<p class="plan-descripcion" data-anual="199,90 € al año, en un solo pago. Precio para siempre." data-mensual="Para los 100 primeros. El precio es tuyo para siempre, mientras sigas con nosotros." data-plan-precios-target="nota">Para los 100 primeros. El precio es tuyo para siempre, mientras sigas con nosotros.</p>
+<a class="plan-boton plan-boton--principal" href="/usuarios/sign_up">Abrir cuenta</a>
+<h4 class="plan-lista-titulo">Todo lo del plan Completo, y además:</h4>
+<ul class="plan-lista">
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+19,99 € al mes para siempre, o 199,90 € al año
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Nunca te subimos el precio mientras sigas
+</li>
+<li>
+<svg class="icono" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="currentColor"><path d="M228.24,76.24l-128,128a6,6,0,0,1-8.48,0l-56-56a6,6,0,0,1,8.48-8.48L96,191.51,219.76,67.76a6,6,0,0,1,8.48,8.48Z"></path></svg>
+Eres de los 100 primeros profesionales
+</li>
+</ul>
+<p class="plan-nota">Quedan 99 de 100 plazas.</p>
+</article>
+</div>
+<p class="plan-banda">Los dos primeros meses son gratis y no te pedimos la tarjeta para empezar.</p>
+</section>
+<script>
+(() => {
+  const PASO_MS = 66;
+  const raiz = document.querySelector('[data-controller="plan-precios"]');
+  const interruptor = raiz.querySelector('[data-plan-precios-target="interruptor"]');
+  const cifras = [...raiz.querySelectorAll('[data-plan-precios-target="cifras"]')];
+  const notas = [...raiz.querySelectorAll('[data-plan-precios-target="nota"]')];
+
+  const medir = (precio, texto) => {
+    const regla = document.createElement('span');
+    regla.className = 'plan-medida';
+    regla.textContent = texto;
+    precio.parentElement.appendChild(regla);
+    const ancho = regla.getBoundingClientRect().width;
+    regla.remove();
+    return ancho;
+  };
+
+  const cifra = (c) => {
+    const span = document.createElement('span');
+    span.className = 'plan-cifra';
+    span.textContent = c ?? '';
+    return span;
+  };
+
+  const montar = (precio) => {
+    const { mensual, anual } = precio.dataset;
+    const largo = Math.max(mensual.length, anual.length);
+    precio.textContent = '';
+    for (let i = 0; i < largo; i++) {
+      const col = document.createElement('span');
+      col.className = 'plan-columna';
+      col.style.setProperty('--retraso-inicial', `${i * PASO_MS}ms`);
+      col.style.setProperty('--retraso-max', `${(largo - 1) * PASO_MS}ms`);
+      col.append(cifra(anual[i]), cifra(mensual[i]));
+      precio.appendChild(col);
+    }
+    precio.dataset.modo = 'mensual';
+    precio.dataset.animar = 'false';
+    precio.style.setProperty('--ancho', `${medir(precio, mensual)}px`);
+  };
+
+  const poner = (modo, animar) => {
+    interruptor.setAttribute('aria-checked', String(modo === 'anual'));
+    cifras.forEach((precio) => {
+      precio.dataset.animar = String(animar);
+      precio.dataset.modo = modo;
+      precio.style.setProperty('--ancho', `${medir(precio, precio.dataset[modo])}px`);
+    });
+    notas.forEach((nota) => { nota.textContent = nota.dataset[modo]; });
+  };
+
+  document.fonts.ready.then(() => {
+    cifras.forEach(montar);
+    const caja = document.querySelector(".plan-tabla").getBoundingClientRect();
+    parent.postMessage({ tarjeta: "lista", ancho: caja.width + 80, alto: caja.height + 80 }, "*");
+  });
+
+  window.addEventListener('message', (e) => {
+    if (e.data && e.data.modo) poner(e.data.modo, e.data.animar !== false);
+  });
+})();
+</script>
+</body>
+</html>

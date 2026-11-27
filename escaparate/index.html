@@ -1,0 +1,1354 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<style>
+@font-face { font-family: "Switzer"; font-weight: 300; src: url("../fonts/switzer-300.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 400; src: url("../fonts/switzer-400.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 500; src: url("../fonts/switzer-500.woff2") format("woff2"); }
+@font-face { font-family: "Switzer"; font-weight: 600; src: url("../fonts/switzer-600.woff2") format("woff2"); }
+</style>
+<link rel="stylesheet" href="web.css">
+<style>
+html, body { margin: 0; width: 1680px; height: 945px; overflow: hidden; background: #f5f5f7; }
+body { font-family: "Switzer", "Helvetica Neue", Arial, sans-serif; -webkit-font-smoothing: antialiased; }
+.view-home-index { background: #f5f5f7 !important; min-height: 0 !important; height: 945px; display: flex; flex-direction: column; justify-content: center; }
+.view-home-index .mk-section { padding: 0; background: #f5f5f7; }
+.view-home-index .mk-cabecera { margin-bottom: 0; }
+.view-home-index .mk-buscador-wrap { margin-top: 1.75rem; }
+.view-home-index .mk-cinta { padding: 1.75rem 0 2.25rem; mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%); }
+.view-home-index .mk-cinta-item { width: 350px; }
+.view-home-index .mk-cinta { cursor: default; }
+.mk-marca { display: flex; align-items: center; justify-content: center; gap: 16px; margin: 0 0 22px; font-size: 34px; font-weight: 600; letter-spacing: -.02em; color: #111; }
+.mk-marca img { height: 40px; }
+.lupa { width: 16px; height: 16px; flex-shrink: 0; }
+</style>
+</head>
+<body>
+<div class="view-home-index home-page">
+<section class='mk-section' id='marketplace'>
+<div class='mk-cabecera' data-controller='gsap-in'>
+<p class='mk-marca' data-gsap-in-target='item'><img src='../marca/logo_fs_icono.svg' alt=''>FreelanceSolutions</p>
+<h2 class='mk-titulo' data-gsap-in-target='item'>La plataforma para encontrar al profesional que necesitas.</h2>
+<p class='mk-sub mk-sub--web' data-gsap-in-target='item'>Y para que el profesional lleve todo su negocio en un solo sitio.</p>
+<div class='mk-buscador-wrap' data-gsap-in-target='item'>
+<div class="ppub-form"><div class='ppub-buscador'>
+<div class='ppub-buscador-inner'>
+<div class='ppub-campo-busqueda' data-controller='escribe-solo' data-escribe-solo-terminos-value='reforma de baño | fotógrafo de bodas | asesoría fiscal | diseño de interiores | electricista | desarrollo web'>
+<svg class='lupa' viewBox='0 0 512 512' aria-hidden='true'><path fill='currentColor' d='M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z'/></svg>
+<input class="ppub-input" autocomplete="off" data-escribe-solo-target="campo" type="text" name="q" id="q" />
+</div>
+<span class='ppub-btn-buscar'>
+<svg class='lupa' viewBox='0 0 512 512' aria-hidden='true'><path fill='currentColor' d='M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352a144 144 0 1 0 0-288 144 144 0 1 0 0 288z'/></svg>
+<span>Buscar</span>
+</span>
+</div>
+</div>
+</div></div>
+</div>
+<div class='mk-cinta' data-controller='cinta gsap-in'>
+<div class='mk-cinta-pista' data-cinta-target='pista'>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Cocina completa a medida en madera de roble macizo" src="fotos/f17.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Cocina completa a medida en madera de roble macizo</h3>
+<p class='portfolio-card-desc'>Diseño y fabricación completa de cocina a medida de 8 metros lineales en robl...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(8)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="García" src="fotos/f04.webp" />
+</div>
+<span class='portfolio-card-nombre'>García</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>12000€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Cuadro eléctrico y cableado de vivienda" src="fotos/f09.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Cuadro eléctrico y cableado de vivienda</h3>
+<p class='portfolio-card-desc'>Renovación completa de la instalación eléctrica de una vivienda de 90 m². Cua...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-67' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-67)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(3)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Francisco Jiménez Ramos" src="fotos/f05.webp" />
+</div>
+<span class='portfolio-card-nombre'>Francisco Jiménez Ramos</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>1900€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Reforma y decoración completa vivienda 90m² en Madrid" src="fotos/f02.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Reforma y decoración completa vivienda 90m² en Madrid</h3>
+<p class='portfolio-card-desc'>Proyecto integral de reforma y decoración de vivienda de 90m² en el barrio de...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-5' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-5)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(6)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Isabel Herrera Campos" src="fotos/f06.webp" />
+</div>
+<span class='portfolio-card-nombre'>Isabel Herrera Campos</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>6500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Casa en la Cerdanya" src="fotos/f08.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Casa en la Cerdanya</h3>
+<p class='portfolio-card-desc'>Casa de montaña con vigas vistas, chimenea central y un altillo que hace de b...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(4)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Soler Arquitectura" src="fotos/f11.webp" />
+</div>
+<span class='portfolio-card-nombre'>Soler Arquitectura</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>22000€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Pérgola de madera para terraza" src="fotos/f10.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Pérgola de madera para terraza</h3>
+<p class='portfolio-card-desc'>Diseño, fabricación y montaje de pérgola de madera tratada para exterior, de ...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-57' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-57)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(7)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="García" src="fotos/f04.webp" />
+</div>
+<span class='portfolio-card-nombre'>García</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>3800€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Spot publicitario 60 segundos para lanzamiento de producto" src="fotos/f16.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Spot publicitario 60 segundos para lanzamiento de producto</h3>
+<p class='portfolio-card-desc'>Producción completa de spot publicitario de 60 segundos para el lanzamiento d...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(4)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Ortiz Producciones Audiovisuales SL" src="fotos/f03.webp" />
+</div>
+<span class='portfolio-card-nombre'>Ortiz Producciones Audiovisuales SL</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>3500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Reforma completa de baño con nueva instalación" src="fotos/f01.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Reforma completa de baño con nueva instalación</h3>
+<p class='portfolio-card-desc'>Reforma integral de baño de 8m²: desmontaje completo, nueva instalación de fo...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella vacía -->
+<svg class='star-icon star-empty' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(3)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Francisco Jiménez Ramos" src="fotos/f05.webp" />
+</div>
+<span class='portfolio-card-nombre'>Francisco Jiménez Ramos</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>3800€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Escalera de caracol en madera" src="fotos/f07.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Escalera de caracol en madera</h3>
+<p class='portfolio-card-desc'>Diseño y fabricación completa de cocina a medida de 8 metros lineales en robl...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-8' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-8)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(5)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="García" src="fotos/f04.webp" />
+</div>
+<span class='portfolio-card-nombre'>García</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>6500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Desarrollo Web Profesional – Sitios Corporativos" src="fotos/f15.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Desarrollo Web Profesional – Sitios Corporativos</h3>
+<p class='portfolio-card-desc'>Creación de páginas web corporativas modernas, rápidas y optimizadas para emp...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(4)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Kore Sofware" src="fotos/f14.webp" />
+</div>
+<span class='portfolio-card-nombre'>Kore Sofware</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>2000€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Instalación placas solares autoconsumo vivienda unifamiliar" src="fotos/f13.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Instalación placas solares autoconsumo vivienda unifamiliar</h3>
+<p class='portfolio-card-desc'>Instalación completa de sistema fotovoltaico de autoconsumo para vivienda uni...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-83' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-83)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(6)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Enluma Energía" src="fotos/f12.webp" />
+</div>
+<span class='portfolio-card-nombre'>Enluma Energía</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>6500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Cocina completa a medida en madera de roble macizo" src="fotos/f17.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Cocina completa a medida en madera de roble macizo</h3>
+<p class='portfolio-card-desc'>Diseño y fabricación completa de cocina a medida de 8 metros lineales en robl...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(8)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="García" src="fotos/f04.webp" />
+</div>
+<span class='portfolio-card-nombre'>García</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>12000€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Cuadro eléctrico y cableado de vivienda" src="fotos/f09.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Cuadro eléctrico y cableado de vivienda</h3>
+<p class='portfolio-card-desc'>Renovación completa de la instalación eléctrica de una vivienda de 90 m². Cua...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-67' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-67)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(3)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Francisco Jiménez Ramos" src="fotos/f05.webp" />
+</div>
+<span class='portfolio-card-nombre'>Francisco Jiménez Ramos</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>1900€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Reforma y decoración completa vivienda 90m² en Madrid" src="fotos/f02.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Reforma y decoración completa vivienda 90m² en Madrid</h3>
+<p class='portfolio-card-desc'>Proyecto integral de reforma y decoración de vivienda de 90m² en el barrio de...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-5' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-5)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(6)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Isabel Herrera Campos" src="fotos/f06.webp" />
+</div>
+<span class='portfolio-card-nombre'>Isabel Herrera Campos</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>6500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Casa en la Cerdanya" src="fotos/f08.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Casa en la Cerdanya</h3>
+<p class='portfolio-card-desc'>Casa de montaña con vigas vistas, chimenea central y un altillo que hace de b...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(4)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Soler Arquitectura" src="fotos/f11.webp" />
+</div>
+<span class='portfolio-card-nombre'>Soler Arquitectura</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>22000€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Pérgola de madera para terraza" src="fotos/f10.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Pérgola de madera para terraza</h3>
+<p class='portfolio-card-desc'>Diseño, fabricación y montaje de pérgola de madera tratada para exterior, de ...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-57' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-57)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(7)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="García" src="fotos/f04.webp" />
+</div>
+<span class='portfolio-card-nombre'>García</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>3800€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Spot publicitario 60 segundos para lanzamiento de producto" src="fotos/f16.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Spot publicitario 60 segundos para lanzamiento de producto</h3>
+<p class='portfolio-card-desc'>Producción completa de spot publicitario de 60 segundos para el lanzamiento d...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(4)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Ortiz Producciones Audiovisuales SL" src="fotos/f03.webp" />
+</div>
+<span class='portfolio-card-nombre'>Ortiz Producciones Audiovisuales SL</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>3500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Reforma completa de baño con nueva instalación" src="fotos/f01.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Reforma completa de baño con nueva instalación</h3>
+<p class='portfolio-card-desc'>Reforma integral de baño de 8m²: desmontaje completo, nueva instalación de fo...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella vacía -->
+<svg class='star-icon star-empty' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(3)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Francisco Jiménez Ramos" src="fotos/f05.webp" />
+</div>
+<span class='portfolio-card-nombre'>Francisco Jiménez Ramos</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>3800€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Escalera de caracol en madera" src="fotos/f07.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Escalera de caracol en madera</h3>
+<p class='portfolio-card-desc'>Diseño y fabricación completa de cocina a medida de 8 metros lineales en robl...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-8' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-8)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(5)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="García" src="fotos/f04.webp" />
+</div>
+<span class='portfolio-card-nombre'>García</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>6500€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Desarrollo Web Profesional – Sitios Corporativos" src="fotos/f15.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Desarrollo Web Profesional – Sitios Corporativos</h3>
+<p class='portfolio-card-desc'>Creación de páginas web corporativas modernas, rápidas y optimizadas para emp...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-75' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-75)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(4)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Kore Sofware" src="fotos/f14.webp" />
+</div>
+<span class='portfolio-card-nombre'>Kore Sofware</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>2000€</span>
+</div>
+</div>
+</a>
+
+</div>
+<div aria-hidden='true' class='mk-cinta-item'>
+
+<a class="portfolio-card portfolio-card--link" data-turbo-frame="_top"><div class='portfolio-card-imagen'>
+<img class="portfolio-card-img" alt="Instalación placas solares autoconsumo vivienda unifamiliar" src="fotos/f13.webp" />
+</div>
+<div class='portfolio-card-body'>
+<h3 class='portfolio-card-titulo'>Instalación placas solares autoconsumo vivienda unifamiliar</h3>
+<p class='portfolio-card-desc'>Instalación completa de sistema fotovoltaico de autoconsumo para vivienda uni...</p>
+<!-- Estrellas solo si hay valoraciones. En la card pública, si no hay, no se -->
+<!-- renderiza nada (en la landing se conserva el "Sin valoraciones"). -->
+<div class='portfolio-card-meta'>
+<div class='portfolio-card-stars'>
+<!-- BEGIN app/views/reviews/_stars.html.haml -->
+<!-- Muestra estrellas readonly (soporta medias estrellas) -->
+<!-- Variables: rating (float 0-5), size (:sm, :md, :lg) -->
+<div class='stars-display stars-display--sm'>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Estrella llena -->
+<svg class='star-icon star-filled' fill='currentColor' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z'></path>
+</svg>
+<!-- Media estrella -->
+<svg class='star-icon star-half' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg'>
+<defs>
+<linearGradient id='half-4-4-83' x1='0%' x2='100%' y1='0%' y2='0%'>
+<stop offset='50%' style='stop-color:#fbbf24'></stop>
+<stop offset='50%' style='stop-color:#e5e7eb'></stop>
+</linearGradient>
+</defs>
+<path d='M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z' fill='url(#half-4-4-83)'></path>
+</svg>
+</div>
+<!-- END app/views/reviews/_stars.html.haml -->
+
+<span class='portfolio-card-reviews'>(6)</span>
+</div>
+</div>
+</div>
+<div class='portfolio-card-footer'>
+<div class='portfolio-card-profesional'>
+<div class='portfolio-card-avatar'>
+<img alt="Enluma Energía" src="fotos/f12.webp" />
+</div>
+<span class='portfolio-card-nombre'>Enluma Energía</span>
+</div>
+<div class='portfolio-card-precio'>
+<span class='precio-desde'>Desde</span>
+<span class='precio-valor'>6500€</span>
+</div>
+</div>
+</a>
+
+</div>
+</div>
+</div>
+</section>
+</div>
+<script src="../vendor/gsap.min.js"></script>
+<script>
+(() => {
+  const items = document.querySelectorAll('[data-gsap-in-target="item"], .mk-cinta');
+  const pista = document.querySelector('.mk-cinta-pista');
+  gsap.to(pista, { xPercent: -50, duration: 52, ease: 'none', repeat: -1 });
+
+  const campo = document.querySelector('.ppub-input');
+  const lista = campo.closest('[data-escribe-solo-terminos-value]').dataset.escribeSoloTerminosValue.split('|').map((t) => t.trim());
+  let indice = 0, letra = 0, borrando = false;
+  const escribir = () => {
+    const termino = lista[indice];
+    campo.placeholder = termino.slice(0, letra);
+    let espera = 62;
+    if (!borrando && letra === termino.length) { borrando = true; espera = 1900; }
+    else if (borrando && letra === 0) { borrando = false; indice = (indice + 1) % lista.length; espera = 420; }
+    else { letra += borrando ? -1 : 1; if (borrando) espera = 28; }
+    setTimeout(escribir, espera);
+  };
+  escribir();
+
+  const esconder = () => gsap.set(items, { autoAlpha: 0, y: 28 });
+  const entrar = () => gsap.to(items, { autoAlpha: 1, y: 0, duration: .9, stagger: .09, ease: 'power3.out', overwrite: true });
+  esconder();
+  window.addEventListener('message', (e) => {
+    if (e.data?.escaparate === 'entra') entrar();
+    if (e.data?.escaparate === 'sale') esconder();
+  });
+})();
+</script>
+</body>
+</html>
